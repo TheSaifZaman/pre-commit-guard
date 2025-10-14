@@ -1,0 +1,14 @@
+{
+  "preset": "psr12",
+  "rules": {
+    "simplified_null_return": true,
+    "braces": false,
+    "new_with_braces": { "anonymous_class": false, "named_class": false },
+    "phpdoc_no_empty_return": false,
+    "no_superfluous_phpdoc_tags": false,
+    "phpdoc_trim": false,
+    "phpdoc_align": { "align": "vertical" },
+    "phpdoc_summary": false,
+    "general_phpdoc_annotation_remove": { "annotations": [] }
+  }
+}

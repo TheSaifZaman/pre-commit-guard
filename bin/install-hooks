@@ -1,0 +1,26 @@
+#!/usr/bin/env php
+<?php
+
+require __DIR__ . '/../vendor/autoload.php';
+
+use Symfony\Component\Process\Process;
+
+$artisan = file_exists('artisan') ? 'php artisan' : null;
+
+if ($artisan) {
+    passthru($artisan.' vendor:publish --tag=pre-commit-guard --force');
+    passthru($artisan.' precommit:install --force');
+} else {
+    // Fallback without Laravel
+    $hook = '.git/hooks/pre-commit';
+    if (! is_dir('.git')) {
+        fwrite(STDERR, "Not a git repository.\n");
+        exit(1);
+    }
+    if (! copy(__DIR__ . '/../stubs/pre-commit.sh', $hook)) {
+        fwrite(STDERR, "Failed to install pre-commit.\n");
+        exit(1);
+    }
+    chmod($hook, 0755);
+    echo "Pre-commit installed.\n";
+}

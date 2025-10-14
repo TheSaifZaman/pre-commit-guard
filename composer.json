@@ -1,0 +1,53 @@
+{
+  "name": "nocturnal/pre-commit-guard",
+  "description": "Git pre-commit guard for Laravel apps (Pint, PHPStan, etc.)",
+  "type": "library",
+  "license": "MIT",
+  "require": {
+    "php": "^8.2|^8.3",
+    "illuminate/support": "^11.0|^12.0"
+  },
+  "require-dev": {
+    "nunomaduro/larastan": "^3.7",
+    "phpstan/phpstan": "^2.1.31",
+    "laravel/pint": "^1.13"
+  },
+  "autoload": {
+    "psr-4": { "PreCommitGuard\\": "src/" }
+  },
+  "autoload-dev": {
+    "psr-4": { "PreCommitGuard\\Tests\\": "tests/" }
+  },
+  "extra": {
+    "laravel": {
+      "providers": [
+        "PreCommitGuard\\PreCommitGuardServiceProvider"
+      ]
+    }
+  },
+  "bin": [
+    "bin/install-hooks"
+  ],
+  "scripts": {
+    "post-install-cmd": [
+      "PreCommitGuard\\Scripts::postInstall"
+    ],
+    "post-update-cmd": [
+      "PreCommitGuard\\Scripts::postInstall"
+    ],
+    "test": "phpunit",
+    "test:coverage": "XDEBUG_MODE=coverage phpunit --coverage-html coverage",
+    "analyse": "phpstan analyse",
+    "format": "pint",
+    "check-style": "pint --test"
+  },
+  "config": {
+    "sort-packages": true,
+    "preferred-install": "dist",
+    "allow-plugins": {
+      "pestphp/pest-plugin": true
+    }
+  },
+  "minimum-stability": "dev",
+  "prefer-stable": true
+}

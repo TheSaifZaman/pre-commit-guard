@@ -1,0 +1,8 @@
+.qodo
+.idea
+vendor
+*.log
+*.cache
+.DS_Store
+.env
+.env.local
