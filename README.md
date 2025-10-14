@@ -9,7 +9,7 @@ A Laravel package that helps enforce code quality checks before commits using Gi
 ```bash
 # For development (using path/VCS)
 composer config repositories.pre-commit-guard '{"type":"path","url":"../pre-commit-guard","options":{"symlink": true}}'
-composer require nocturnal/pre-commit-guard
+composer require --dev nocturnal/pre-commit-guard nunomaduro/larastan
 ```
 
 ### 2. Remove Ad-Hoc Hook Installer (if any)
